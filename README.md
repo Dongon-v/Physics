@@ -22,7 +22,7 @@ index.html
 
 Puedes abrir el cuaderno interactivo desde el siguiente enlace:
 
-🔗 [Abrir cuaderno virtual](https://github.com/Dongon-v/Physics/blob/4107d796b7719966bf4014ddd1e31c16cff0780c/MAS_Cuaderno.html)
+🔗 [Abrir cuaderno virtual](https://dongon-v.github.io/Physics/MAS_Cuaderno.html)
 
 ## Objetivo
 
