@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Física III — Movimiento Oscilatorio y Armónico Simple</title>
+    <meta name="description" content="Cuaderno de Física III: Movimiento Oscilatorio y Armónico Simple">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+        onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}]});"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --notebook-bg: #fdf6e3;
+            --notebook-line: #c8dbbe;
+            --notebook-margin: #e8b4b8;
+            --ink-color: #1a1a2e;
+            --ink-title: #16213e;
+            --ink-accent: #0f3460;
+            --ink-highlight: #e94560;
+            --cover-accent: #e94560;
+            --cover-gold: #f0c27f;
+            --paper-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            --font-handwriting: 'Caveat', cursive;
+            --font-sans: 'Inter', system-ui, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff7675;
+            --glass: rgba(255, 255, 255, 0.15);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: #e8e0d0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4c8b0' fill-opacity='0.3'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            min-height: 100vh;
+            line-height: 1.7;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* ========== PREMIUM COVER PAGE ========== */
+        .cover-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(ellipse at 20% 50%, #0d1b3e 0%, #070e1f 50%, #020510 100%);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cover-page::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 15% 25%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 85% 75%, rgba(168, 85, 247, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 50% 10%, rgba(240, 194, 127, 0.04) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
+        .cover-notebook {
+            width: 100%;
+            max-width: 900px;
+            min-height: 88vh;
+            background: linear-gradient(170deg, #0a0f2e 0%, #101845 30%, #0c1235 60%, #080e28 100%);
+            border-radius: 6px;
+            border: 2px solid rgba(194, 165, 108, 0.35);
+            box-shadow:
+                0 0 0 1px rgba(194, 165, 108, 0.15),
+                0 0 0 6px rgba(10, 15, 46, 0.8),
+                0 0 0 7px rgba(194, 165, 108, 0.12),
+                0 25px 80px rgba(0, 0, 0, 0.6),
+                inset 0 0 120px rgba(30, 60, 150, 0.06);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Corner decorations - geometric physics motif */
+        .cover-corner {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            z-index: 2;
+            opacity: 0.3;
+        }
+        .cover-corner.tl { top: 16px; left: 16px; border-top: 2px solid #c2a56c; border-left: 2px solid #c2a56c; }
+        .cover-corner.tr { top: 16px; right: 16px; border-top: 2px solid #c2a56c; border-right: 2px solid #c2a56c; }
+        .cover-corner.bl { bottom: 16px; left: 16px; border-bottom: 2px solid #c2a56c; border-left: 2px solid #c2a56c; }
+        .cover-corner.br { bottom: 16px; right: 16px; border-bottom: 2px solid #c2a56c; border-right: 2px solid #c2a56c; }
+
+        /* Horizontal decorative lines */
+        .cover-line-top, .cover-line-bottom {
+            position: absolute;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            z-index: 2;
+        }
+        .cover-line-top {
+            top: 22%;
+            background: linear-gradient(90deg, transparent, rgba(194, 165, 108, 0.4), transparent);
+        }
+        .cover-line-bottom {
+            bottom: 28%;
+            background: linear-gradient(90deg, transparent, rgba(194, 165, 108, 0.4), transparent);
+        }
+
+        #coverCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .cover-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 2rem 3rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+        }
+
+        .cover-institution {
+            color: rgba(194, 165, 108, 0.6);
+            font-size: 0.8rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-weight: 400;
+            margin-bottom: 0.8rem;
+        }
+
+        .cover-edition {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(194, 165, 108, 0.5);
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            padding: 4px 18px;
+            border: 1px solid rgba(194, 165, 108, 0.15);
+            border-radius: 20px;
+            margin-bottom: 1.5rem;
+        }
+
+        .cover-content h1 {
+            font-family: var(--font-sans);
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: #ffffff;
+            text-shadow: 0 0 60px rgba(100, 150, 255, 0.25), 0 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 0.3rem;
+            letter-spacing: 4px;
+            line-height: 1.1;
+        }
+
+        .cover-content h1 span {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 300;
+            letter-spacing: 8px;
+            color: rgba(194, 165, 108, 0.7);
+            margin-top: 0.3rem;
+            text-shadow: none;
+        }
+
+        .cover-content .subtitle {
+            font-family: var(--font-handwriting);
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.65);
+            margin-bottom: 0.6rem;
+            font-weight: 400;
+        }
+
+        .cover-topic {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: rgba(168, 200, 255, 0.7);
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            padding: 0.6rem 2rem;
+            border-top: 1px solid rgba(194, 165, 108, 0.2);
+            border-bottom: 1px solid rgba(194, 165, 108, 0.2);
+        }
+
+        /* Floating equations */
+        .cover-eq {
+            position: absolute;
+            font-family: var(--font-mono);
+            color: rgba(194, 165, 108, 0.12);
+            font-size: 0.85rem;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            animation: floatEq 8s ease-in-out infinite;
+        }
+        .cover-eq:nth-child(odd) { animation-direction: alternate-reverse; }
+
+        @keyframes floatEq {
+            0%, 100% { transform: translateY(0px); opacity: 0.12; }
+            50% { transform: translateY(-8px); opacity: 0.2; }
+        }
+
+        .cover-authors {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(194, 165, 108, 0.2);
+            border-radius: 12px;
+            padding: 1.2rem 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem 2rem;
+            margin-top: 0.5rem;
+        }
+
+        .cover-authors p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .cover-authors strong {
+            color: rgba(194, 165, 108, 0.85);
+            font-weight: 600;
+        }
+
+        .cover-authors i {
+            font-size: 0.7rem;
+            color: rgba(194, 165, 108, 0.4);
+        }
+
+        .cover-authors .ai-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.3), rgba(37, 117, 252, 0.3));
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            margin-top: 0;
+            flex-basis: 100%;
+            justify-content: center;
+        }
+
+        .cover-scroll {
+            position: absolute;
+            bottom: 1.2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: coverBounce 2.5s ease-in-out infinite;
+            color: rgba(194, 165, 108, 0.4);
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 4;
+            transition: color 0.3s;
+        }
+        .cover-scroll:hover { color: rgba(194, 165, 108, 0.8); }
+
+        @keyframes coverBounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); opacity: 0.4; }
+            50% { transform: translateX(-50%) translateY(8px); opacity: 1; }
+        }
+
+        /* Entrance animations */
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .cover-content > * {
+            animation: fadeSlideUp 1s ease-out both;
+        }
+        .cover-content > :nth-child(1) { animation-delay: 0.2s; }
+        .cover-content > :nth-child(2) { animation-delay: 0.5s; }
+        .cover-content > :nth-child(3) { animation-delay: 0.7s; }
+        .cover-content > :nth-child(4) { animation-delay: 0.9s; }
+        .cover-content > :nth-child(5) { animation-delay: 1.1s; }
+        .cover-content > :nth-child(6) { animation-delay: 1.3s; }
+
+        .book-wrapper {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            perspective: 2500px;
+            perspective-origin: center center;
+        }
+
+        .book-page {
+            position: absolute;
+            inset: 0;
+            display: none;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            backface-visibility: hidden;
+            overflow: hidden;
+        }
+
+        .book-page.active {
+            display: block;
+            z-index: 5;
+        }
+
+        .book-page.behind {
+            display: block;
+            z-index: 3;
+        }
+
+        .book-page.flip-forward {
+            display: block;
+            z-index: 10;
+            animation: flipForward 0.8s ease-in-out forwards;
+        }
+
+        .book-page.flip-backward {
+            display: block;
+            z-index: 10;
+            animation: flipBackward 0.8s ease-in-out forwards;
+        }
+
+        @keyframes flipForward {
+            from { transform: rotateY(0deg); }
+            to   { transform: rotateY(-150deg); }
+        }
+
+        @keyframes flipBackward {
+            from { transform: rotateY(-150deg); }
+            to   { transform: rotateY(0deg); }
+        }
+
+        /* ========== BOOK COVER OPEN / CLOSE ========== */
+        .book-page.cover-open {
+            display: block;
+            z-index: 10;
+            transform-origin: right center;
+            animation: bookCoverOpen 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .book-page.cover-close {
+            display: block;
+            z-index: 10;
+            transform-origin: right center;
+            animation: bookCoverClose 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes bookCoverOpen {
+            0%   { transform: perspective(2500px) rotateY(0deg) scale(1); filter: brightness(1); }
+            30%  { transform: perspective(2500px) rotateY(0deg) scale(0.92); filter: brightness(0.95); }
+            100% { transform: perspective(2500px) rotateY(160deg) scale(0.92); filter: brightness(0.7); }
+        }
+
+        @keyframes bookCoverClose {
+            0%   { transform: perspective(2500px) rotateY(160deg) scale(0.92); filter: brightness(0.7); }
+            70%  { transform: perspective(2500px) rotateY(0deg) scale(0.92); filter: brightness(0.95); }
+            100% { transform: perspective(2500px) rotateY(0deg) scale(1); filter: brightness(1); }
+        }
+
+        /* Spine shadow during cover transition */
+        .book-spine-shadow {
+            position: absolute;
+            inset: 0;
+            z-index: 9;
+            pointer-events: none;
+            background: linear-gradient(to left,
+                rgba(0, 0, 0, 0.3) 0%,
+                rgba(0, 0, 0, 0.08) 8%,
+                transparent 25%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .book-spine-shadow.show {
+            opacity: 1;
+        }
+
+        .flip-shadow {
+            position: absolute;
+            inset: 0;
+            z-index: 8;
+            pointer-events: none;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.12) 0%, transparent 40%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .flip-shadow.show {
+            opacity: 1;
+        }
+
+        .notebook-page-wrapper {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding: 1.5rem 1rem 4.5rem;
+            overflow-y: auto;
+            background: var(--notebook-bg);
+        }
+
+        .notebook-page {
+            background: var(--notebook-bg);
+            border-radius: 4px 16px 16px 4px;
+            box-shadow: var(--paper-shadow), -4px 0 0 #d4c4a8, -6px 0 0 #c4b498;
+            padding: 2.5rem 2.5rem 2.5rem 4.5rem;
+            position: relative;
+            background-image: repeating-linear-gradient(transparent, transparent 31px, var(--notebook-line) 31px, var(--notebook-line) 32px);
+            background-position: 0 2.5rem;
+            border-left: 3px solid var(--notebook-margin);
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .notebook-page::before {
+            content: '';
+            position: absolute;
+            left: 3.5rem;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--notebook-margin);
+            opacity: 0.5;
+        }
+
+        .notebook-page .holes {
+            position: absolute;
+            left: 0.6rem;
+            top: 0;
+            bottom: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-evenly;
+            pointer-events: none;
+        }
+
+        .notebook-page .holes span {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--notebook-bg);
+            border: 2px solid #b8a88a;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.15);
+        }
+
+        .page-title {
+            font-family: var(--font-handwriting);
+            font-size: 2.4rem;
+            color: var(--ink-title);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px dashed var(--notebook-line);
+            line-height: 1.3;
+        }
+
+        .section-title {
+            font-family: var(--font-handwriting);
+            font-size: 1.7rem;
+            color: var(--ink-accent);
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        .notebook-page p,
+        .notebook-page li {
+            font-size: 1rem;
+            color: var(--ink-color);
+            margin-bottom: 0.6rem;
+        }
+
+        .notebook-page ul,
+        .notebook-page ol {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .concept-box {
+            background: rgba(15, 52, 96, 0.06);
+            border-left: 4px solid var(--ink-accent);
+            border-radius: 0 10px 10px 0;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+        }
+
+        .concept-box .box-title {
+            font-family: var(--font-handwriting);
+            font-size: 1.3rem;
+            color: var(--ink-accent);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .highlight-box {
+            background: rgba(233, 69, 96, 0.07);
+            border-left: 4px solid var(--ink-highlight);
+            border-radius: 0 10px 10px 0;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+        }
+
+        .highlight-box .box-title {
+            font-family: var(--font-handwriting);
+            font-size: 1.3rem;
+            color: var(--ink-highlight);
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .example-box {
+            background: rgba(16, 185, 129, 0.07);
+            border-left: 4px solid #10b981;
+            border-radius: 0 10px 10px 0;
+            padding: 1rem 1.2rem;
+            margin: 1.2rem 0;
+        }
+
+        .example-box .box-title {
+            font-family: var(--font-handwriting);
+            font-size: 1.3rem;
+            color: #059669;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .math-display {
+            text-align: center;
+            margin: 1rem 0;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+
+        .math-block {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 5px solid var(--ink-accent);
+            overflow-x: auto;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .diagram-container {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .diagram-container svg {
+            max-width: 100%;
+        }
+
+        .diagram-caption {
+            font-family: var(--font-handwriting);
+            font-size: 1rem;
+            color: #666;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        .simulator-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            margin: 20px 0;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .controls label {
+            font-weight: 600;
+            color: var(--ink-accent);
+            font-size: 0.9rem;
+        }
+
+        .controls input[type=range] {
+            width: 100%;
+            accent-color: var(--ink-accent);
+        }
+
+        .page-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 0.6rem 1rem;
+            background: rgba(253, 246, 227, 0.96);
+            backdrop-filter: blur(12px);
+            border-top: 2px solid var(--notebook-line);
+            box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .page-nav .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1.2rem;
+            border: 2px solid #3a7ca5;
+            background: white;
+            color: #3a7ca5;
+            border-radius: 10px;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .page-nav .nav-btn:hover:not(:disabled) {
+            background: #3a7ca5;
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(58, 124, 165, 0.3);
+        }
+
+        .page-nav .nav-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .page-nav .page-indicator {
+            font-family: var(--font-handwriting);
+            font-size: 1.1rem;
+            color: var(--ink-accent);
+            min-width: 90px;
+            text-align: center;
+        }
+
+        .toc-menu {
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            border: 2px solid #3a7ca5;
+            border-radius: 12px;
+            padding: 0.5rem 0;
+            min-width: 280px;
+            max-height: 60vh;
+            overflow-y: auto;
+            box-shadow: 0 -6px 25px rgba(0, 0, 0, 0.15);
+            display: none;
+            margin-bottom: 0.5rem;
+        }
+
+        .toc-menu.show {
+            display: block;
+        }
+
+        .toc-menu a {
+            display: block;
+            padding: 0.45rem 1rem;
+            text-decoration: none;
+            color: var(--ink-color);
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: background 0.15s;
+        }
+
+        .toc-menu a:hover {
+            background: rgba(58, 124, 165, 0.1);
+        }
+
+        .toc-menu a.current {
+            color: #3a7ca5;
+            font-weight: 700;
+        }
+
+        .wave-sim-page {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #0a0a1a;
+            overflow: hidden;
+        }
+
+        .wave-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.6rem 1.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .wave-header h2 {
+            font-family: var(--font-sans);
+            font-size: 1.2rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #f0c27f, #fc5c7d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .wave-controls-bar {
+            display: flex;
+            gap: 0.6rem;
+            align-items: center;
+        }
+
+        .wave-controls-bar button {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .wave-controls-bar button:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .wave-controls-bar button.active {
+            background: rgba(106, 17, 203, 0.4);
+            border-color: rgba(106, 17, 203, 0.6);
+        }
+
+        .wave-body {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .wave-canvas-area {
+            flex: 1;
+            position: relative;
+        }
+
+        #waveCanvas {
+            width: 100%;
+            height: 100%;
+            background: #0a0a1a;
+        }
+
+        .wave-sidebar {
+            width: 340px;
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .wave-sidebar-header {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .wave-sidebar-header h3 {
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .btn-add-wave {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            border: none;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s;
+        }
+
+        .btn-add-wave:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.4);
+        }
+
+        .wave-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0.5rem;
+        }
+
+        .wave-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 0.8rem;
+            margin-bottom: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .wave-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .wave-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .wave-card-header .wave-name {
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .wave-card-actions {
+            display: flex;
+            gap: 4px;
+        }
+
+        .wave-card-actions button {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .wave-card-actions button:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .wave-card-actions button.delete:hover {
+            color: #ff4757;
+        }
+
+        .wave-formula-display {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 8px 12px;
+            color: #a0e8af;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            min-height: 36px;
+            cursor: text;
+            position: relative;
+            display: flex;
+            align-items: center;
+            word-break: break-all;
+        }
+
+        .wave-formula-display .cursor-blink {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: #a0e8af;
+            animation: blink 1s step-end infinite;
+            margin: 0 1px;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0
+            }
+        }
+
+        .wave-prop-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 6px;
+        }
+
+        .wave-prop-row label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.7rem;
+            min-width: 40px;
+        }
+
+        .wave-prop-row input[type=range] {
+            flex: 1;
+            accent-color: #6a11cb;
+            height: 4px;
+        }
+
+        .wave-prop-row input[type=color] {
+            width: 28px;
+            height: 28px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: none;
+        }
+
+        .wave-prop-row select {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+
+        .wave-prop-row .val-display {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.75rem;
+            min-width: 30px;
+            text-align: right;
+        }
+
+        .math-keyboard {
+            background: rgba(0, 0, 0, 0.4);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.5rem;
+            display: none;
+        }
+
+        .math-keyboard.show {
+            display: block;
+        }
+
+        .math-kb-tabs {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+
+        .math-kb-tab {
+            background: rgba(255, 255, 255, 0.06);
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            padding: 4px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            transition: all 0.2s;
+        }
+
+        .math-kb-tab.active {
+            background: rgba(106, 17, 203, 0.4);
+            color: white;
+        }
+
+        .math-kb-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 3px;
+        }
+
+        .math-kb-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 6px 4px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            text-align: center;
+            transition: all 0.15s;
+            font-family: var(--font-mono);
+        }
+
+        .math-kb-btn:hover {
+            background: rgba(106, 17, 203, 0.3);
+            border-color: rgba(106, 17, 203, 0.5);
+        }
+
+        .wave-footer {
+            padding: 0.5rem 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .wave-footer p {
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.7rem;
+            margin: 0;
+        }
+
+        .wave-footer strong {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        @media (max-width:768px) {
+            .cover-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .cover-content .subtitle {
+                font-size: 1.4rem;
+            }
+
+            .notebook-page {
+                padding: 1.5rem 1.2rem 1.5rem 3rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .page-nav .nav-btn span.btn-label {
+                display: none;
+            }
+
+            .wave-sidebar {
+                width: 280px;
+            }
+
+            .controls {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="book-wrapper" id="bookWrapper">
+
+        <!-- PAGE 0: COVER -->
+        <div class="book-page active" data-page="0">
+            <section class="cover-page" id="cover">
+                <div class="cover-notebook">
+                    <!-- Corner decorations -->
+                    <div class="cover-corner tl"></div>
+                    <div class="cover-corner tr"></div>
+                    <div class="cover-corner bl"></div>
+                    <div class="cover-corner br"></div>
+                    <!-- Decorative lines -->
+                    <div class="cover-line-top"></div>
+                    <div class="cover-line-bottom"></div>
+                    <!-- Floating equations -->
+                    <span class="cover-eq" style="top:8%;left:6%">F = -kx</span>
+                    <span class="cover-eq" style="top:12%;right:8%;animation-delay:-2s">ω = √(k/m)</span>
+                    <span class="cover-eq" style="top:30%;left:4%;animation-delay:-1s">x = A cos(ωt + φ)</span>
+                    <span class="cover-eq" style="bottom:22%;right:5%;animation-delay:-3s">T = 2π√(m/k)</span>
+                    <span class="cover-eq" style="bottom:12%;left:8%;animation-delay:-4s">E = ½kA²</span>
+                    <span class="cover-eq" style="top:18%;left:55%;animation-delay:-2.5s">v = -Aω sin(ωt)</span>
+                    <span class="cover-eq" style="bottom:35%;left:3%;animation-delay:-1.5s">a = -ω²x</span>
+                    <span class="cover-eq" style="bottom:8%;right:15%;animation-delay:-3.5s">T = 2π√(L/g)</span>
+                    <!-- Animated canvas -->
+                    <canvas id="coverCanvas"></canvas>
+                    <!-- Content -->
+                    <div class="cover-content">
+                        <p class="cover-institution">Universidad Tecnológica de Pereira</p>
+                        <div class="cover-edition"><i class="fas fa-atom"></i> Cuaderno Interactivo · 2026</div>
+                        <h1>Física III<span>Mecánica Oscilatoria</span></h1>
+                        <p class="subtitle">Movimiento Oscilatorio y Armónico Simple</p>
+                        <p class="cover-topic">MAS · Péndulo · Energía · Ondas</p>
+                        <div class="cover-authors">
+                            <p><strong><i class="fas fa-user-graduate"></i> V. M. González V.</strong></p>
+                            <p><strong><i class="fas fa-user-graduate"></i> S. Carmona G.</strong></p>
+                            <p><strong><i class="fas fa-user-graduate"></i> A. Jaramillo R.</strong></p>
+                            <p><strong><i class="fas fa-user-graduate"></i> A. Zapata B.</strong></p>
+                            <span class="ai-badge"><i class="fas fa-robot"></i> Asistido por Gemini</span>
+                        </div>
+                    </div>
+                    <div class="cover-scroll" onclick="goToPage(1)"><i class="fas fa-chevron-down"></i></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- PAGE 1 -->
+        <div class="book-page" data-page="1">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-play-circle"></i> 1. Concepto de Movimiento Oscilatorio</h1>
+                    <p>Un movimiento es <strong>oscilatorio</strong> cuando el cuerpo se desplaza sucesivamente a un
+                        lado y a otro de su posición de equilibrio, repitiendo su trayectoria.</p>
+                    <div class="concept-box">
+                        <div class="box-title"><i class="fas fa-lightbulb"></i> Ejemplos Clásicos</div>
+                        <ul>
+                            <li>El péndulo de un reloj de pared.</li>
+                            <li>Una cuerda de guitarra al ser pulsada.</li>
+                            <li>Un bloque sujeto a un resorte sobre una superficie sin fricción.</li>
+                        </ul>
+                    </div>
+                    <h2 class="section-title">Diferencia con otros movimientos</h2>
+                    <p>A diferencia del movimiento rectilíneo uniforme, el oscilatorio es <em>acotado</em>. El objeto no
+                        se aleja infinitamente, sino que está confinado a una región del espacio por una <strong>fuerza
+                            restauradora</strong>.</p>
+                    <div class="highlight-box">
+                        <div class="box-title"><i class="fas fa-star"></i> Propiedad Fundamental</div>
+                        <p>Todo movimiento oscilatorio requiere una fuerza que siempre apunte hacia la posición de
+                            equilibrio. Dicha fuerza se denomina <strong>fuerza restauradora</strong>.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 2 -->
+        <div class="book-page" data-page="2">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-arrows-left-right"></i> 2. Oscilación Sencilla y Doble</h1>
+                    <p>Para analizar el recorrido de una partícula, debemos distinguir entre dos conceptos clave:</p>
+                    <div class="concept-box">
+                        <div class="box-title"><i class="fas fa-arrow-right"></i> Oscilación Sencilla</div>
+                        <p>Movimiento que realiza una partícula desde una posición extrema hasta la otra posición
+                            extrema opuesta (medio ciclo).</p>
+                    </div>
+                    <div class="highlight-box">
+                        <div class="box-title"><i class="fas fa-repeat"></i> Oscilación Doble (Ciclo Completo)</div>
+                        <p>Movimiento completo de ida y vuelta. La partícula sale de un punto, va al otro extremo y
+                            regresa exactamente al punto de partida con las mismas condiciones iniciales.</p>
+                    </div>
+                    <div class="diagram-container">
+                        <svg viewBox="0 0 500 120" width="460">
+                            <line x1="50" y1="60" x2="450" y2="60" stroke="#ccc" stroke-width="1"
+                                stroke-dasharray="4,3" />
+                            <circle cx="50" cy="60" r="6" fill="#e94560" /><text x="40" y="90" font-size="11"
+                                fill="#e94560">-A</text>
+                            <circle cx="250" cy="60" r="6" fill="#0f3460" /><text x="237" y="90" font-size="11"
+                                fill="#0f3460">Eq.</text>
+                            <circle cx="450" cy="60" r="6" fill="#e94560" /><text x="440" y="90" font-size="11"
+                                fill="#e94560">+A</text>
+                            <path d="M50,45 Q250,10 450,45" fill="none" stroke="#6a11cb" stroke-width="2"
+                                marker-end="url(#arrowP)" />
+                            <text x="220" y="25" font-size="11" fill="#6a11cb">Oscilación sencilla →</text>
+                            <path d="M450,75 Q250,110 50,75" fill="none" stroke="#2575fc" stroke-width="2"
+                                stroke-dasharray="6,3" />
+                            <text x="200" y="115" font-size="11" fill="#2575fc">← Regreso (completa el ciclo)</text>
+                            <defs>
+                                <marker id="arrowP" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+                                    <polygon points="0 0,8 3,0 6" fill="#6a11cb" />
+                                </marker>
+                            </defs>
+                        </svg>
+                        <p class="diagram-caption">Oscilación sencilla vs. doble (ciclo completo)</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 3 -->
+        <div class="book-page" data-page="3">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-bullseye"></i> 3. Posición de Equilibrio y Amplitud</h1>
+                    <h2 class="section-title">Posición de Equilibrio</h2>
+                    <ul>
+                        <li>Punto central donde <strong>no actúa fuerza neta</strong> sobre la partícula.</li>
+                        <li>Marca el <strong>centro de la oscilación</strong>.</li>
+                        <li>Representa $x = 0$ en el eje de movimiento.</li>
+                    </ul>
+                    <h2 class="section-title">Amplitud ($A$)</h2>
+                    <ul>
+                        <li><strong>Desplazamiento máximo</strong> desde la posición de equilibrio.</li>
+                        <li>Siempre es un valor positivo ($A > 0$).</li>
+                        <li>Indica qué tan lejos se mueve la partícula en sus extremos.</li>
+                    </ul>
+                    <div class="math-block">
+                        <strong>Fórmula general del MAS:</strong>
+                        $$x(t) = A \cos(\omega t + \phi)$$
+                        <ul style="list-style:none;padding-left:0;margin-top:10px;">
+                            <li>$x(t)$: Desplazamiento en el tiempo $t$</li>
+                            <li>$A$: Amplitud</li>
+                            <li>$\omega$: Frecuencia angular</li>
+                            <li>$\phi$: Fase inicial</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 4 -->
+        <div class="book-page" data-page="4">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-clock"></i> 4. Movimiento Periódico</h1>
+                    <p>El <strong>Movimiento Periódico</strong> se define como aquel en que el estado físico de un
+                        sistema se repite exactamente a intervalos de tiempo iguales. A este intervalo se le denomina
+                        <strong>Período ($T$)</strong>.
+                    </p>
+                    <div class="math-block">
+                        <strong>Condición Matemática de Periodicidad:</strong>
+                        $$x(t) = x(t + T) = x(t + 2T) = \dots = x(t + nT)$$
+                        <ul style="list-style:none;padding-left:0;margin-top:10px;">
+                            <li>$T$: Periodo (tiempo en que se repite el ciclo completo)</li>
+                            <li>$n$: Número entero de ciclos ($1, 2, 3, \dots$)</li>
+                        </ul>
+                    </div>
+                    <div class="highlight-box">
+                        <div class="box-title"><i class="fas fa-exclamation-triangle"></i> Nota</div>
+                        <p>Todo movimiento oscilatorio ideal sin fricción es periódico, pero no todo movimiento
+                            periódico es oscilatorio (e.g., las manecillas de un reloj son periódicas pero no
+                            oscilatorias).</p>
+                    </div>
+                    <div class="diagram-container">
+                        <svg viewBox="0 0 500 160" width="460">
+                            <defs>
+                                <marker id="arrR" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"
+                                    orient="auto-start-reverse">
+                                    <path d="M0 0 L10 5 L0 10z" fill="#e94560" />
+                                </marker>
+                                <marker id="arrG" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"
+                                    orient="auto-start-reverse">
+                                    <path d="M0 0 L10 5 L0 10z" fill="#10b981" />
+                                </marker>
+                            </defs>
+                            <line x1="30" y1="80" x2="480" y2="80" stroke="#ccc" stroke-width="1" />
+                            <line x1="30" y1="20" x2="30" y2="140" stroke="#ccc" stroke-width="1" />
+                            <path d="M30,80 Q70,20 110,80 T190,80 T270,80 T350,80 T430,80" fill="none" stroke="#0f3460"
+                                stroke-width="2.5" />
+                            <circle cx="70" cy="40" r="4" fill="#e94560" />
+                            <circle cx="230" cy="40" r="4" fill="#e94560" />
+                            <line x1="70" y1="44" x2="70" y2="20" stroke="#e94560" stroke-width="1"
+                                stroke-dasharray="3,3" />
+                            <line x1="230" y1="44" x2="230" y2="20" stroke="#e94560" stroke-width="1"
+                                stroke-dasharray="3,3" />
+                            <path d="M70,25 L230,25" fill="none" stroke="#e94560" stroke-width="2"
+                                marker-start="url(#arrR)" marker-end="url(#arrR)" />
+                            <text x="130" y="18" font-size="12" fill="#e94560" font-weight="bold"
+                                text-anchor="middle">T</text>
+                            <text x="475" y="75" font-size="12" fill="#666">t</text>
+                            <text x="35" y="18" font-size="12" fill="#666">x(t)</text>
+                        </svg>
+                        <p class="diagram-caption">El periodo T separa estados idénticos del sistema</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 5 -->
+        <div class="book-page" data-page="5">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-ruler-horizontal"></i> 5. Elongación</h1>
+                    <p>La <strong>elongación</strong> ($x$) es la distancia dirigida desde la posición de equilibrio
+                        hasta la posición de la partícula en un instante $t$ cualquiera.</p>
+                    <div class="math-block">
+                        <strong>Características de la Elongación:</strong>
+                        <ul style="list-style:none;padding-left:0;margin-top:10px;">
+                            <li><strong>Rango:</strong> $-A \le x(t) \le A$</li>
+                            <li><strong>Unidades SI:</strong> metros (m)</li>
+                            <li><strong>Vectorial:</strong> El signo indica a qué lado del equilibrio se encuentra la
+                                partícula.</li>
+                        </ul>
+                    </div>
+                    <div class="concept-box">
+                        <div class="box-title"><i class="fas fa-info-circle"></i> Observación</div>
+                        <p>La elongación es positiva a la derecha (o arriba) del equilibrio y negativa a la izquierda (o
+                            abajo). En los extremos de la oscilación, $|x| = A$.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 6 -->
+        <div class="book-page" data-page="6">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-stopwatch"></i> 6. Periodo en Mov. Oscilatorios</h1>
+                    <p>El <strong>Periodo ($T$)</strong> es el tiempo mínimo necesario para que la partícula complete un
+                        ciclo entero o una oscilación doble.</p>
+                    <div class="math-block">
+                        <strong>Fórmula del Periodo:</strong>
+                        $$T = \frac{t}{n}$$
+                        <ul style="list-style:none;padding-left:0;margin-top:10px;">
+                            <li>$T$: Periodo (en segundos)</li>
+                            <li>$t$: Tiempo total empleado</li>
+                            <li>$n$: Número de ciclos completos</li>
+                        </ul>
+                    </div>
+                    <div class="highlight-box">
+                        <div class="box-title"><i class="fas fa-clock"></i> Unidades</div>
+                        <p>En el Sistema Internacional (SI), el periodo se mide en <strong>segundos (s)</strong>.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 7 -->
+        <div class="book-page" data-page="7">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-wave-square"></i> 7. Frecuencia y Unidades</h1>
+                    <p>La <strong>Frecuencia ($f$)</strong> es el número de oscilaciones completas por unidad de tiempo.
+                    </p>
+                    <div class="math-block">
+                        <strong>Relación Frecuencia-Periodo:</strong>
+                        $$f = \frac{1}{T} \quad \text{y} \quad T = \frac{1}{f}$$
+                        <strong>Alternativamente:</strong>
+                        $$f = \frac{n}{t}$$
+                    </div>
+                    <h2 class="section-title">Análisis Dimensional</h2>
+                    <div class="math-display">$$[f] = \frac{1}{\text{segundo}} = s^{-1} = \text{Hz}$$</div>
+                    <div class="concept-box">
+                        <div class="box-title"><i class="fas fa-info-circle"></i> Hertz (Hz)</div>
+                        <p>La unidad se nombró en honor a <strong>Heinrich Hertz</strong>. Un Hertz equivale a una
+                            oscilación por segundo: $1\text{ Hz} = 1\text{ osc/s}$.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 8 -->
+        <div class="book-page" data-page="8">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-arrows-alt-h"></i> 8. Concepto de M.A.S.</h1>
+                    <p>El <strong>Movimiento Armónico Simple (M.A.S.)</strong> es el movimiento oscilatorio, periódico y
+                        rectilíneo más fundamental de la física.</p>
+                    <div class="math-block">
+                        <strong>Ecuación Diferencial del MAS:</strong>
+                        $$\frac{d^2 x}{dt^2} + \omega^2 x = 0$$
+                        <p style="margin-top:10px;">Solución general:</p>
+                        $$x(t) = A \cos(\omega t + \phi)$$
+                    </div>
+                    <div class="highlight-box">
+                        <div class="box-title"><i class="fas fa-check-circle"></i> Requisitos Clave</div>
+                        <p>Ausencia de fricción (conservación de energía mecánica) y fuerza restauradora perfectamente
+                            lineal ($F = -kx$, Ley de Hooke).</p>
+                    </div>
+                    <p>Todo sistema que experimenta una fuerza restauradora proporcional al desplazamiento se comporta
+                        cinemáticamente como un MAS.</p>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 9 -->
+        <div class="book-page" data-page="9">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-circle-notch"></i> 9. MAS como Proyección del MCU</h1>
+                    <p>Si una partícula se mueve en una circunferencia de radio $A$ con velocidad angular $\omega$, su
+                        <strong>proyección</strong> sobre un diámetro describe un MAS.
+                    </p>
+                    <div class="math-block">
+                        <strong>Relaciones Matemáticas:</strong>
+                        <ul style="list-style:none;padding-left:0;margin-top:10px">
+                            <li>Radio del MCU = Amplitud ($A$) del MAS</li>
+                            <li>Velocidad angular del MCU = Frecuencia angular ($\omega$) del MAS</li>
+                            <li>Ángulo $\theta = \omega t + \phi$ = Fase del MAS</li>
+                        </ul>
+                        <p style="text-align:center;margin-top:15px">Proyección X: $x(t) = A\cos(\omega t + \phi)$</p>
+                        <p style="text-align:center">Proyección Y: $y(t) = A\sin(\omega t + \phi)$</p>
+                    </div>
+                    <div class="diagram-container">
+                        <svg viewBox="0 0 300 300" width="260">
+                            <circle cx="150" cy="150" r="80" fill="none" stroke="#0f3460" stroke-width="2"
+                                stroke-dasharray="5,3" />
+                            <line x1="150" y1="150" x2="207" y2="93" stroke="#6a11cb" stroke-width="2" />
+                            <circle cx="207" cy="93" r="6" fill="#e94560" />
+                            <line x1="207" y1="93" x2="207" y2="150" stroke="#059669" stroke-width="1.5"
+                                stroke-dasharray="4,3" />
+                            <line x1="207" y1="93" x2="150" y2="93" stroke="#2575fc" stroke-width="1.5"
+                                stroke-dasharray="4,3" />
+                            <circle cx="207" cy="150" r="4" fill="#059669" />
+                            <circle cx="150" cy="93" r="4" fill="#2575fc" />
+                            <line x1="70" y1="150" x2="230" y2="150" stroke="#ccc" stroke-width="1" />
+                            <line x1="150" y1="70" x2="150" y2="230" stroke="#ccc" stroke-width="1" />
+                            <path d="M170,150 A20,20 0 0,0 163,138" fill="none" stroke="#e94560" stroke-width="1.5" />
+                            <text x="175" y="145" font-size="12" fill="#e94560">θ</text>
+                            <text x="155" y="145" font-size="11" fill="#666">A</text>
+                            <text x="210" y="155" font-size="10" fill="#059669">x</text>
+                            <text x="140" y="88" font-size="10" fill="#2575fc">y</text>
+                        </svg>
+                        <p class="diagram-caption">La proyección del MCU sobre el eje X genera un MAS</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 10 -->
+        <div class="book-page" data-page="10">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-square-root-variable"></i> 10. Ecuación del MAS</h1>
+                    <p>La posición de una partícula en MAS como función del tiempo:</p>
+                    <div class="math-block">
+                        $$x(t) = A \cdot \sin(\omega \cdot t + \alpha)$$
+                    </div>
+                    <h2 class="section-title">Parámetros</h2>
+                    <ul>
+                        <li><strong>$A$</strong>: Amplitud — desplazamiento máximo desde el equilibrio.</li>
+                        <li><strong>$\omega$</strong>: Frecuencia angular — $\omega = 2\pi f = \frac{2\pi}{T}$ (rad/s).
+                        </li>
+                        <li><strong>$t$</strong>: Tiempo en segundos.</li>
+                        <li><strong>$\alpha$ (o $\phi$)</strong>: Fase inicial — posición en $t=0$ (rad).</li>
+                    </ul>
+                    <div class="concept-box">
+                        <div class="box-title"><i class="fas fa-lightbulb"></i> Relaciones Fundamentales</div>
+                        <div class="math-display">$$T = \frac{2\pi}{\omega} = 2\pi\sqrt{\frac{m}{k}}$$</div>
+                        <div class="math-display">$$f = \frac{1}{T} = \frac{\omega}{2\pi} =
+                            \frac{1}{2\pi}\sqrt{\frac{k}{m}}$$</div>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 11: Interactive Chart -->
+        <div class="book-page" data-page="11">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-chart-line"></i> 11. Gráfica Interactiva del MAS</h1>
+                    <p>Experimenta cambiando los valores de amplitud y frecuencia angular para ver cómo se deforma la
+                        función en tiempo real.</p>
+                    <div class="simulator-card">
+                        <div class="controls">
+                            <div>
+                                <label>Amplitud (A): <span id="valA">1</span></label>
+                                <input type="range" id="rangeA" min="0.1" max="5" step="0.1" value="1">
+                            </div>
+                            <div>
+                                <label>Frecuencia Angular (ω): <span id="valW">2</span></label>
+                                <input type="range" id="rangeW" min="0.5" max="10" step="0.5" value="2">
+                            </div>
+                        </div>
+                        <canvas id="masChart" width="400" height="200"></canvas>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 12 -->
+        <div class="book-page" data-page="12">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-tachometer-alt"></i> 12. Cinemática del MAS</h1>
+                    <p>Derivando la posición $x(t)$:</p>
+                    <div class="math-block">
+                        <strong>Elongación:</strong> $$x(t) = A \sin(\omega t + \alpha)$$
+                        <strong>Velocidad:</strong> $$v(t) = \frac{dx}{dt} = A\omega \cos(\omega t + \alpha)$$
+                        <strong>Aceleración:</strong> $$a(t) = \frac{dv}{dt} = -A\omega^2 \sin(\omega t + \alpha) =
+                        -\omega^2 x(t)$$
+                    </div>
+                    <div class="highlight-box">
+                        <div class="box-title"><i class="fas fa-layer-group"></i> Desfases</div>
+                        <p>La velocidad está desfasada $\frac{\pi}{2}$ respecto a la posición. La aceleración está
+                            desfasada $\pi$ (siempre opuesta y proporcional al desplazamiento).</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 13 -->
+        <div class="book-page" data-page="13">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-arrows-alt-v"></i> 13. Máximos y Mínimos en MAS</h1>
+                    <div class="math-block">
+                        <ul>
+                            <li><strong>Velocidad Máxima:</strong> en el equilibrio ($x=0$) $$|v_{\max}| = A\omega$$
+                            </li>
+                            <li><strong>Velocidad Mínima:</strong> cero en los extremos ($x=\pm A$).</li>
+                            <li><strong>Aceleración Máxima:</strong> en los extremos $$|a_{\max}| = A\omega^2$$</li>
+                            <li><strong>Aceleración Mínima:</strong> cero en el equilibrio ($x=0$).</li>
+                        </ul>
+                    </div>
+                    <div class="concept-box">
+                        <div class="box-title"><i class="fas fa-info-circle"></i> Resumen Visual</div>
+                        <p>En el equilibrio: máxima velocidad, aceleración nula. En los extremos: velocidad nula, máxima
+                            aceleración. La partícula se "frena" en los extremos y "acelera" hacia el centro.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 14 -->
+        <div class="book-page" data-page="14">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-magnet"></i> 14. Dinámica del MAS y Ley de Hooke</h1>
+                    <p>La dinámica del MAS se fundamenta en una <strong>fuerza restauradora lineal</strong>.</p>
+                    <div class="math-block">
+                        <strong>Ley de Hooke:</strong>
+                        $$F = -k \cdot x$$
+                        <ul style="list-style:none;padding-left:0;margin-top:10px">
+                            <li>$F$: Fuerza restauradora (N)</li>
+                            <li>$k$: Constante elástica de restitución (N/m)</li>
+                            <li>$x$: Elongación (m)</li>
+                            <li>El signo negativo indica que $F$ siempre apunta hacia el equilibrio.</li>
+                        </ul>
+                    </div>
+                    <p>Combinando con la segunda ley de Newton $F = ma$:</p>
+                    <div class="math-display">$$ma = -kx \implies m\frac{d^2x}{dt^2} + kx = 0$$</div>
+                    <div class="math-display">$$\omega = \sqrt{\frac{k}{m}}$$</div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 15 -->
+        <div class="book-page" data-page="15">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-running"></i> 15. Energía Cinética en el MAS</h1>
+                    <p>La energía asociada a la rapidez instantánea de la partícula:</p>
+                    <div class="math-block">
+                        $$E_k = \frac{1}{2}mv^2$$
+                    </div>
+                    <p>Expandiendo con $v = \pm\omega\sqrt{A^2 - x^2}$:</p>
+                    <div class="math-block" style="border-left-color:#f0c27f">
+                        <strong>Fórmula simplificada:</strong>
+                        $$E_k = \frac{1}{2}k(A^2 - x^2)$$
+                    </div>
+                    <div class="concept-box">
+                        <div class="box-title"><i class="fas fa-info-circle"></i> Comportamiento</div>
+                        <p>Es <strong>máxima</strong> en el equilibrio ($x=0$): $E_k = \frac{1}{2}kA^2$.</p>
+                        <p>Es <strong>cero</strong> en los extremos ($x = \pm A$).</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 16 -->
+        <div class="book-page" data-page="16">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-compress-alt"></i> 16. Energía Potencial Elástica</h1>
+                    <p>La energía acumulada por haber desplazado la masa desde el equilibrio:</p>
+                    <div class="math-block">
+                        $$E_p = \frac{1}{2}kx^2$$
+                    </div>
+                    <div class="concept-box">
+                        <div class="box-title"><i class="fas fa-exchange-alt"></i> Comportamiento Inverso</div>
+                        <p>Es <strong>cero</strong> en el equilibrio ($x=0$).</p>
+                        <p>Es <strong>máxima</strong> en los extremos ($x = \pm A$): $E_p = \frac{1}{2}kA^2$.</p>
+                        <p>Es exactamente el complemento de la energía cinética en cada instante.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 17 -->
+        <div class="book-page" data-page="17">
+            <div class="notebook-page-wrapper">
+                <article class="notebook-page">
+                    <div class="holes"><span></span><span></span><span></span></div>
+                    <h1 class="page-title"><i class="fas fa-bolt"></i> 17. Conservación de la Energía</h1>
+                    <p>En ausencia de fricción, la energía mecánica total es <strong>constante</strong>.</p>
+                    <div class="math-block" style="border-left-color:#10b981;background:rgba(16,185,129,0.05)">
+                        $$E = E_k + E_p$$
+                        $$E = \frac{1}{2}k(A^2 - x^2) + \frac{1}{2}kx^2$$
+                        $$\boxed{E = \frac{1}{2}kA^2 = \text{constante}}$$
+                    </div>
+                    <div class="highlight-box">
+                        <div class="box-title"><i class="fas fa-balance-scale"></i> Resultado Fundamental</div>
+                        <p>La energía total depende solo de la constante $k$ y la amplitud $A$. En todo instante ocurre
+                            un intercambio continuo entre $E_k$ y $E_p$, pero su suma permanece inmutable.</p>
+                    </div>
+                    <div class="example-box">
+                        <div class="box-title"><i class="fas fa-calculator"></i> Ejemplo</div>
+                        <p>Un resorte ($k=200$ N/m) con $A=0{,}04$ m:</p>
+                        <div class="math-display">$$E = \frac{1}{2}(200)(0{,}04)^2 = 0{,}16 \text{ J}$$</div>
+                        <p>En $x=0{,}02$ m: $E_p = \frac{1}{2}(200)(0{,}02)^2 = 0{,}04$ J, $E_k = 0{,}12$ J.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+
+        <!-- PAGE 18: WAVE SIMULATOR -->
+        <div class="book-page" data-page="18">
+            <div class="wave-sim-page">
+                <div class="wave-header">
+                    <h2><i class="fas fa-water"></i> Simulador de Ondas — $y(x,t) = f(x \mp vt)$</h2>
+                    <div class="wave-controls-bar">
+                        <button id="wavePlayBtn" class="active" onclick="toggleWavePlay()"><i class="fas fa-play"></i>
+                            Play</button>
+                        <button id="wavePauseBtn" onclick="toggleWavePause()"><i class="fas fa-pause"></i>
+                            Pausa</button>
+                        <button onclick="resetWaves()"><i class="fas fa-redo"></i> Reset</button>
+                        <button id="showResultantBtn" class="active" onclick="toggleResultant()"><i
+                                class="fas fa-layer-group"></i> Resultante</button>
+                    </div>
+                </div>
+                <div class="wave-body">
+                    <div class="wave-canvas-area">
+                        <canvas id="waveCanvas"></canvas>
+                    </div>
+                    <div class="wave-sidebar">
+                        <div class="wave-sidebar-header">
+                            <h3><i class="fas fa-list"></i> Funciones de Onda</h3>
+                            <button class="btn-add-wave" onclick="addWave()"><i class="fas fa-plus"></i>
+                                Agregar</button>
+                        </div>
+                        <div class="wave-list" id="waveList"></div>
+                        <div class="math-keyboard" id="mathKeyboard">
+                            <div class="math-kb-tabs">
+                                <button class="math-kb-tab active" onclick="showKbTab('basic',this)">Básico</button>
+                                <button class="math-kb-tab" onclick="showKbTab('trig',this)">Trig</button>
+                                <button class="math-kb-tab" onclick="showKbTab('hyp',this)">Hiperbólicas</button>
+                                <button class="math-kb-tab" onclick="showKbTab('exp',this)">Exp/Log</button>
+                                <button class="math-kb-tab" onclick="showKbTab('other',this)">Otros</button>
+                            </div>
+                            <div class="math-kb-grid" id="kbGrid"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="wave-footer">
+                    <p>Creado por: <strong>V. M. González</strong>, <strong>S. Carmona G.</strong> y <strong>A.
+                            Jaramillo R.</strong> — Asistido por <strong>Gemini</strong></p>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- end book-wrapper -->
+
+    <!-- PAGE NAV -->
+    <nav class="page-nav" id="pageNav">
+        <button class="nav-btn" id="prevBtn" onclick="prevPage()" disabled>
+            <i class="fas fa-chevron-left"></i> <span class="btn-label">Anterior</span>
+        </button>
+        <div class="toc-btn">
+            <button class="nav-btn" id="tocBtn" onclick="toggleToc()">
+                <i class="fas fa-list"></i> <span class="btn-label">Índice</span>
+            </button>
+            <div class="toc-menu" id="tocMenu">
+                <a href="#" onclick="goToPage(0);return false"><i class="fas fa-home"></i> Portada</a>
+                <a href="#" onclick="goToPage(1);return false">1. Concepto de Mov. Oscilatorio</a>
+                <a href="#" onclick="goToPage(2);return false">2. Oscilación Sencilla y Doble</a>
+                <a href="#" onclick="goToPage(3);return false">3. Pos. de Equilibrio y Amplitud</a>
+                <a href="#" onclick="goToPage(4);return false">4. Movimiento Periódico</a>
+                <a href="#" onclick="goToPage(5);return false">5. Elongación</a>
+                <a href="#" onclick="goToPage(6);return false">6. Periodo</a>
+                <a href="#" onclick="goToPage(7);return false">7. Frecuencia y Unidades</a>
+                <a href="#" onclick="goToPage(8);return false">8. Concepto de M.A.S.</a>
+                <a href="#" onclick="goToPage(9);return false">9. MAS como Proyección MCU</a>
+                <a href="#" onclick="goToPage(10);return false">10. Ecuación del MAS</a>
+                <a href="#" onclick="goToPage(11);return false">11. Gráfica Interactiva</a>
+                <a href="#" onclick="goToPage(12);return false">12. Cinemática del MAS</a>
+                <a href="#" onclick="goToPage(13);return false">13. Máximos y Mínimos</a>
+                <a href="#" onclick="goToPage(14);return false">14. Dinámica y Hooke</a>
+                <a href="#" onclick="goToPage(15);return false">15. Energía Cinética</a>
+                <a href="#" onclick="goToPage(16);return false">16. Energía Potencial Elástica</a>
+                <a href="#" onclick="goToPage(17);return false">17. Conservación de la Energía</a>
+                <a href="#" onclick="goToPage(18);return false"><i class="fas fa-water"></i> Simulador de Ondas</a>
+            </div>
+        </div>
+        <span class="page-indicator" id="pageIndicator">Portada</span>
+        <button class="nav-btn" id="nextBtn" onclick="nextPage()">
+            <span class="btn-label">Siguiente</span> <i class="fas fa-chevron-right"></i>
+        </button>
+    </nav>
+
+    <script>
+        // ===== PAGE NAVIGATION =====
+        const pageLabels = ['Portada', 'Pág 1 · Mov. Oscilatorio', 'Pág 2 · Oscilación', 'Pág 3 · Equilibrio y Amplitud', 'Pág 4 · Mov. Periódico', 'Pág 5 · Elongación', 'Pág 6 · Periodo', 'Pág 7 · Frecuencia', 'Pág 8 · M.A.S.', 'Pág 9 · Proyección MCU', 'Pág 10 · Ecuación MAS', 'Pág 11 · Gráfica', 'Pág 12 · Cinemática', 'Pág 13 · Máx y Mín', 'Pág 14 · Dinámica', 'Pág 15 · E. Cinética', 'Pág 16 · E. Potencial', 'Pág 17 · Conservación E.', 'Simulador de Ondas'];
+        let currentPage = 0;
+        const totalPages = document.querySelectorAll('.book-page').length;
+        const allPages = document.querySelectorAll('.book-page');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const indicator = document.getElementById('pageIndicator');
+        const tocMenu = document.getElementById('tocMenu');
+        let isFlipping = false;
+        const flipShadow = document.createElement('div');
+        flipShadow.className = 'flip-shadow';
+        document.getElementById('bookWrapper').appendChild(flipShadow);
+        const spineShadow = document.createElement('div');
+        spineShadow.className = 'book-spine-shadow';
+        document.getElementById('bookWrapper').appendChild(spineShadow);
+
+        function cleanPageClasses(page) {
+            page.classList.remove('active', 'behind', 'flip-forward', 'flip-backward', 'cover-open', 'cover-close');
+        }
+
+        function goToPage(n) {
+            if (n < 0 || n >= totalPages || n === currentPage || isFlipping) return;
+            isFlipping = true;
+            const forward = n > currentPage;
+            const oldPage = allPages[currentPage];
+            const newPage = allPages[n];
+            const isCoverOpen = currentPage === 0 && forward;   // opening the book
+            const isCoverClose = n === 0 && !forward;            // closing back to cover
+
+            if (isCoverOpen) {
+                // === BOOK COVER OPENING ===
+                newPage.classList.remove('active', 'cover-open', 'cover-close', 'flip-forward', 'flip-backward');
+                newPage.classList.add('behind');
+                spineShadow.classList.add('show');
+                oldPage.classList.remove('active');
+                oldPage.classList.add('cover-open');
+                oldPage.addEventListener('animationend', function h() {
+                    oldPage.removeEventListener('animationend', h);
+                    cleanPageClasses(oldPage);
+                    newPage.classList.remove('behind');
+                    newPage.classList.add('active');
+                    spineShadow.classList.remove('show');
+                    isFlipping = false;
+                }, { once: true });
+            } else if (isCoverClose) {
+                // === BOOK COVER CLOSING ===
+                oldPage.classList.remove('active');
+                oldPage.classList.add('behind');
+                spineShadow.classList.add('show');
+                newPage.classList.remove('active', 'cover-open', 'cover-close', 'flip-forward', 'flip-backward');
+                newPage.classList.add('cover-close');
+                newPage.addEventListener('animationend', function h() {
+                    newPage.removeEventListener('animationend', h);
+                    cleanPageClasses(newPage);
+                    newPage.classList.add('active');
+                    cleanPageClasses(oldPage);
+                    spineShadow.classList.remove('show');
+                    isFlipping = false;
+                }, { once: true });
+            } else if (forward) {
+                // === NORMAL PAGE FLIP FORWARD ===
+                flipShadow.classList.add('show');
+                newPage.classList.remove('active', 'flip-forward', 'flip-backward');
+                newPage.classList.add('behind');
+                oldPage.classList.remove('active');
+                oldPage.classList.add('flip-forward');
+                oldPage.addEventListener('animationend', function h() {
+                    oldPage.removeEventListener('animationend', h);
+                    cleanPageClasses(oldPage);
+                    newPage.classList.remove('behind');
+                    newPage.classList.add('active');
+                    flipShadow.classList.remove('show');
+                    isFlipping = false;
+                }, { once: true });
+            } else {
+                // === NORMAL PAGE FLIP BACKWARD ===
+                flipShadow.classList.add('show');
+                oldPage.classList.remove('active');
+                oldPage.classList.add('behind');
+                newPage.classList.remove('active', 'flip-forward', 'flip-backward');
+                newPage.classList.add('flip-backward');
+                newPage.addEventListener('animationend', function h() {
+                    newPage.removeEventListener('animationend', h);
+                    cleanPageClasses(newPage);
+                    newPage.classList.add('active');
+                    cleanPageClasses(oldPage);
+                    flipShadow.classList.remove('show');
+                    isFlipping = false;
+                }, { once: true });
+            }
+            currentPage = n;
+            updateNav();
+            const wrapper = newPage.querySelector('.notebook-page-wrapper');
+            if (wrapper) wrapper.scrollTop = 0;
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(newPage, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }] });
+            }
+            tocMenu.classList.remove('show');
+            if (n === 18) initWaveSimulator();
+            if (n === 11) initMASChart();
+        }
+        function nextPage() { goToPage(currentPage + 1); }
+        function prevPage() { goToPage(currentPage - 1); }
+        function updateNav() {
+            prevBtn.disabled = currentPage === 0;
+            nextBtn.disabled = currentPage === totalPages - 1;
+            indicator.textContent = pageLabels[currentPage] || `Pág ${currentPage}`;
+            const tocLinks = tocMenu.querySelectorAll('a');
+            tocLinks.forEach((a, i) => a.classList.toggle('current', i === currentPage));
+        }
+        function toggleToc() { tocMenu.classList.toggle('show'); }
+        document.addEventListener('click', e => { if (!e.target.closest('.toc-btn')) tocMenu.classList.remove('show'); });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); nextPage(); }
+            if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prevPage(); }
+            if (e.key === 'Home') { e.preventDefault(); goToPage(0); }
+            if (e.key === 'End') { e.preventDefault(); goToPage(totalPages - 1); }
+        });
+        updateNav();
+
+        // ===== COVER CANVAS — Premium Physics Animation =====
+        (function initCover() {
+            const canvas = document.getElementById('coverCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let W, H;
+            function resize() {
+                const r = canvas.parentElement.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                W = r.width; H = r.height;
+                canvas.width = W * dpr; canvas.height = H * dpr;
+                canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resize(); window.addEventListener('resize', resize);
+
+            // Constellation particles
+            const N = 80;
+            const pts = [];
+            for (let i = 0; i < N; i++) {
+                pts.push({
+                    x: Math.random() * 1200, y: Math.random() * 900,
+                    vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3,
+                    r: Math.random() * 1.5 + 0.4,
+                    o: Math.random() * 0.25 + 0.05,
+                    pulse: Math.random() * Math.PI * 2
+                });
+            }
+
+            // Orbiting particles (4 orbit rings)
+            const orbits = [
+                { cx: 0.18, cy: 0.22, rx: 55, ry: 55, speed: 0.6, size: 3, color: '194,165,108' },
+                { cx: 0.82, cy: 0.18, rx: 40, ry: 40, speed: -0.8, size: 2.5, color: '100,150,255' },
+                { cx: 0.12, cy: 0.78, rx: 35, ry: 35, speed: 0.9, size: 2, color: '168,85,247' },
+                { cx: 0.85, cy: 0.82, rx: 45, ry: 45, speed: -0.5, size: 2.5, color: '194,165,108' }
+            ];
+
+            let t = 0;
+            const CONNECT_DIST = 120;
+
+            function animate() {
+                t += 0.012;
+                ctx.clearRect(0, 0, W, H);
+
+                // -- Particles & connections --
+                pts.forEach(p => {
+                    p.x += p.vx; p.y += p.vy;
+                    p.pulse += 0.02;
+                    if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10;
+                    if (p.y < -10) p.y = H + 10; if (p.y > H + 10) p.y = -10;
+                });
+
+                // Connection lines
+                for (let i = 0; i < N; i++) {
+                    for (let j = i + 1; j < N; j++) {
+                        const dx = pts[i].x - pts[j].x, dy = pts[i].y - pts[j].y;
+                        const d = Math.sqrt(dx * dx + dy * dy);
+                        if (d < CONNECT_DIST) {
+                            const alpha = (1 - d / CONNECT_DIST) * 0.06;
+                            ctx.beginPath();
+                            ctx.moveTo(pts[i].x, pts[i].y);
+                            ctx.lineTo(pts[j].x, pts[j].y);
+                            ctx.strokeStyle = `rgba(194,165,108,${alpha})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                // Draw particles with pulse
+                pts.forEach(p => {
+                    const glow = 0.5 + 0.5 * Math.sin(p.pulse);
+                    const alpha = p.o * (0.6 + 0.4 * glow);
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(194,165,108,${alpha})`;
+                    ctx.fill();
+                });
+
+                // -- Orbit rings with particles --
+                orbits.forEach(orb => {
+                    const cx = W * orb.cx, cy = H * orb.cy;
+                    // Orbit path (dashed ring)
+                    ctx.beginPath();
+                    ctx.ellipse(cx, cy, orb.rx, orb.ry, 0, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(${orb.color},0.06)`;
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([4, 6]);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    // Center dot
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, 2, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${orb.color},0.15)`;
+                    ctx.fill();
+                    // Orbiting particle
+                    const angle = t * orb.speed;
+                    const ox = cx + Math.cos(angle) * orb.rx;
+                    const oy = cy + Math.sin(angle) * orb.ry;
+                    ctx.beginPath();
+                    ctx.arc(ox, oy, orb.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${orb.color},0.35)`;
+                    ctx.fill();
+                    // Glow
+                    ctx.beginPath();
+                    ctx.arc(ox, oy, orb.size * 3, 0, Math.PI * 2);
+                    const grd = ctx.createRadialGradient(ox, oy, 0, ox, oy, orb.size * 3);
+                    grd.addColorStop(0, `rgba(${orb.color},0.12)`);
+                    grd.addColorStop(1, `rgba(${orb.color},0)`);
+                    ctx.fillStyle = grd;
+                    ctx.fill();
+                });
+
+                // -- Sine wave trails --
+                // Top wave (gold)
+                ctx.beginPath();
+                for (let i = 0; i <= W; i++) {
+                    const y = H * 0.25 + Math.sin(i / 100 + t * 1.5) * 15 + Math.sin(i / 50 + t * 2.2) * 8;
+                    i === 0 ? ctx.moveTo(i, y) : ctx.lineTo(i, y);
+                }
+                ctx.strokeStyle = 'rgba(194,165,108,0.08)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Bottom wave (blue)
+                ctx.beginPath();
+                for (let i = 0; i <= W; i++) {
+                    const y = H * 0.75 + Math.sin(i / 70 - t * 1.2) * 18 + Math.cos(i / 35 + t * 0.8) * 6;
+                    i === 0 ? ctx.moveTo(i, y) : ctx.lineTo(i, y);
+                }
+                ctx.strokeStyle = 'rgba(100,150,255,0.06)';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                // Middle wave (purple, subtle)
+                ctx.beginPath();
+                for (let i = 0; i <= W; i++) {
+                    const y = H * 0.5 + Math.sin(i / 90 + t * 0.9) * 12;
+                    i === 0 ? ctx.moveTo(i, y) : ctx.lineTo(i, y);
+                }
+                ctx.strokeStyle = 'rgba(168,85,247,0.04)';
+                ctx.lineWidth = 1;
+                ctx.stroke();
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        })();
+
+        // ===== CHART.JS MAS GRAPH =====
+        let masChart = null;
+        function initMASChart() {
+            const canvas = document.getElementById('masChart');
+            if (!canvas) return;
+            updateChart();
+            document.getElementById('rangeA').addEventListener('input', updateChart);
+            document.getElementById('rangeW').addEventListener('input', updateChart);
+        }
+        function updateChart() {
+            const A = parseFloat(document.getElementById('rangeA').value);
+            const W = parseFloat(document.getElementById('rangeW').value);
+            document.getElementById('valA').innerText = A;
+            document.getElementById('valW').innerText = W;
+            const labels = [], data = [];
+            for (let t = 0; t <= 10; t += 0.1) { labels.push(t.toFixed(1)); data.push(A * Math.sin(W * t)); }
+            if (masChart) masChart.destroy();
+            masChart = new Chart(document.getElementById('masChart').getContext('2d'), {
+                type: 'line',
+                data: { labels, datasets: [{ label: 'x(t) = A sin(ωt)', data, borderColor: '#6a11cb', backgroundColor: 'rgba(106,17,203,0.1)', fill: true, tension: 0.4, borderWidth: 3, pointRadius: 0 }] },
+                options: { responsive: true, animation: { duration: 0 }, scales: { y: { min: -5, max: 5, title: { display: true, text: 'x(t)' } }, x: { title: { display: true, text: 'Tiempo (s)' }, ticks: { maxTicksLimit: 15 } } } }
+            });
+        }
+
+        // ===== WAVE SIMULATOR =====
+        let waves = [];
+        let waveTime = 0;
+        let wavePlaying = true;
+        let showResultant = true;
+        let waveAnimId = null;
+        let activeWaveIdx = -1;
+        let waveCanvasInited = false;
+        const kbTabs = {
+            basic: ['+', '-', '*', '/', '^', '(', ')', 'x', 't', 'v', 'π', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '⌫', 'Clear'],
+            trig: ['sin(', 'cos(', 'tan(', 'asin(', 'acos(', 'atan(', 'sec(', 'csc(', 'cot('],
+            hyp: ['sinh(', 'cosh(', 'tanh(', 'asinh(', 'acosh(', 'atanh('],
+            exp: ['exp(', 'ln(', 'log(', 'log2(', '10^', 'e'],
+            other: ['sqrt(', 'cbrt(', 'abs(', 'floor(', 'ceil(', 'sign(', '1/', 'mod', '!', '%']
+        };
+        function addWave() {
+            const colors = ['#ff6b6b', '#51cf66', '#339af0', '#fcc419', '#cc5de8', '#ff922b', '#20c997', '#f06595'];
+            const c = colors[waves.length % colors.length];
+            waves.push({ formula: 'sin(x-v*t)', color: c, width: 2.5, style: 'solid', speed: 1, visible: true, name: 'Onda ' + (waves.length + 1) });
+            renderWaveList();
+        }
+        function removeWave(i) {
+            waves.splice(i, 1);
+            if (activeWaveIdx === i) { activeWaveIdx = -1; document.getElementById('mathKeyboard').classList.remove('show'); }
+            else if (activeWaveIdx > i) activeWaveIdx--;
+            renderWaveList();
+        }
+        function renderWaveList() {
+            const list = document.getElementById('waveList');
+            list.innerHTML = '';
+            waves.forEach((w, i) => {
+                const card = document.createElement('div');
+                card.className = 'wave-card';
+                card.style.borderLeftColor = w.color;
+                card.style.borderLeftWidth = '3px';
+                card.innerHTML = `
+            <div class="wave-card-header">
+                <span class="wave-name" style="color:${w.color}">${w.name}</span>
+                <div class="wave-card-actions">
+                    <button title="Mostrar/Ocultar" onclick="waves[${i}].visible=!waves[${i}].visible;renderWaveList()"><i class="fas fa-${w.visible ? 'eye' : 'eye-slash'}"></i></button>
+                    <button class="delete" title="Eliminar" onclick="removeWave(${i})"><i class="fas fa-trash"></i></button>
+                </div>
+            </div>
+            <div class="wave-formula-display" onclick="openKeyboard(${i})">${formatFormula(w.formula)}${activeWaveIdx === i ? '<span class="cursor-blink"></span>' : ''}</div>
+            <div class="wave-prop-row">
+                <label>Vel</label>
+                <input type="range" min="-5" max="5" step="0.1" value="${w.speed}" oninput="waves[${i}].speed=parseFloat(this.value);this.nextElementSibling.textContent=this.value">
+                <span class="val-display">${w.speed}</span>
+            </div>
+            <div class="wave-prop-row">
+                <label>Color</label>
+                <input type="color" value="${w.color}" oninput="waves[${i}].color=this.value;renderWaveList()">
+                <label>Grosor</label>
+                <input type="range" min="0.5" max="6" step="0.5" value="${w.width}" oninput="waves[${i}].width=parseFloat(this.value)">
+            </div>
+            <div class="wave-prop-row">
+                <label>Estilo</label>
+                <select onchange="waves[${i}].style=this.value">
+                    <option value="solid" ${w.style === 'solid' ? 'selected' : ''}>Sólido</option>
+                    <option value="dashed" ${w.style === 'dashed' ? 'selected' : ''}>Rayas</option>
+                    <option value="dotted" ${w.style === 'dotted' ? 'selected' : ''}>Puntos</option>
+                </select>
+            </div>`;
+                list.appendChild(card);
+            });
+        }
+        function formatFormula(f) { return f.replace(/\*/g, '·').replace(/PI/gi, 'π'); }
+        function openKeyboard(i) {
+            activeWaveIdx = i;
+            document.getElementById('mathKeyboard').classList.add('show');
+            showKbTab('basic');
+            renderWaveList();
+        }
+        function showKbTab(tab, el) {
+            document.querySelectorAll('.math-kb-tab').forEach(t => t.classList.remove('active'));
+            if (el) el.classList.add('active');
+            else document.querySelector(`.math-kb-tab[onclick*="${tab}"]`)?.classList.add('active');
+            const grid = document.getElementById('kbGrid');
+            grid.innerHTML = '';
+            (kbTabs[tab] || []).forEach(key => {
+                const btn = document.createElement('button');
+                btn.className = 'math-kb-btn';
+                btn.textContent = key;
+                btn.onclick = () => handleKbKey(key);
+                grid.appendChild(btn);
+            });
+        }
+        function handleKbKey(key) {
+            if (activeWaveIdx < 0 || activeWaveIdx >= waves.length) return;
+            const w = waves[activeWaveIdx];
+            if (key === '⌫') { w.formula = w.formula.slice(0, -1); }
+            else if (key === 'Clear') { w.formula = ''; }
+            else if (key === 'π') { w.formula += 'PI'; }
+            else { w.formula += key; }
+            renderWaveList();
+        }
+        function parseWaveFormula(formula, x, t, v) {
+            try {
+                let expr = formula
+                    .replace(/PI/gi, String(Math.PI))
+                    .replace(/\bx\b/g, `(${x})`)
+                    .replace(/\bt\b/g, `(${t})`)
+                    .replace(/\bv\b/g, `(${v})`)
+                    .replace(/\bsin\(/g, 'Math.sin(')
+                    .replace(/\bcos\(/g, 'Math.cos(')
+                    .replace(/\btan\(/g, 'Math.tan(')
+                    .replace(/\basin\(/g, 'Math.asin(')
+                    .replace(/\bacos\(/g, 'Math.acos(')
+                    .replace(/\batan\(/g, 'Math.atan(')
+                    .replace(/\bsinh\(/g, 'Math.sinh(')
+                    .replace(/\bcosh\(/g, 'Math.cosh(')
+                    .replace(/\btanh\(/g, 'Math.tanh(')
+                    .replace(/\basinh\(/g, 'Math.asinh(')
+                    .replace(/\bacosh\(/g, 'Math.acosh(')
+                    .replace(/\batanh\(/g, 'Math.atanh(')
+                    .replace(/\bsqrt\(/g, 'Math.sqrt(')
+                    .replace(/\bcbrt\(/g, 'Math.cbrt(')
+                    .replace(/\babs\(/g, 'Math.abs(')
+                    .replace(/\bexp\(/g, 'Math.exp(')
+                    .replace(/\bln\(/g, 'Math.log(')
+                    .replace(/\blog2\(/g, 'Math.log2(')
+                    .replace(/\blog\(/g, 'Math.log10(')
+                    .replace(/\bfloor\(/g, 'Math.floor(')
+                    .replace(/\bceil\(/g, 'Math.ceil(')
+                    .replace(/\bsign\(/g, 'Math.sign(')
+                    .replace(/\be\b/g, String(Math.E))
+                    .replace(/\bsec\(/g, '(1/Math.cos)(')
+                    .replace(/\bcsc\(/g, '(1/Math.sin)(')
+                    .replace(/\bcot\(/g, '(1/Math.tan)(')
+                    .replace(/\^/g, '**');
+                const val = new Function('return ' + expr)();
+                return isFinite(val) ? val : 0;
+            } catch (e) { return 0; }
+        }
+        function initWaveSimulator() {
+            if (waveCanvasInited) return;
+            waveCanvasInited = true;
+            const canvas = document.getElementById('waveCanvas');
+            const ctx = canvas.getContext('2d');
+            function resizeWC() {
+                const r = canvas.parentElement.getBoundingClientRect();
+                const dpr = window.devicePixelRatio || 1;
+                canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+                canvas.style.width = r.width + 'px'; canvas.style.height = r.height + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            resizeWC(); window.addEventListener('resize', resizeWC);
+            if (waves.length === 0) {
+                waves.push({ formula: 'sin(x-v*t)', color: '#ff6b6b', width: 2.5, style: 'solid', speed: 1, visible: true, name: 'Onda 1' });
+                waves.push({ formula: '0.7*cos(2*x+v*t)', color: '#51cf66', width: 2.5, style: 'solid', speed: 1.5, visible: true, name: 'Onda 2' });
+                renderWaveList();
+            }
+            function drawWaves() {
+                const W = canvas.width / (window.devicePixelRatio || 1);
+                const H = canvas.height / (window.devicePixelRatio || 1);
+                ctx.clearRect(0, 0, W, H);
+                ctx.strokeStyle = 'rgba(255,255,255,0.04)'; ctx.lineWidth = 1;
+                for (let gx = 0; gx < W; gx += 40) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke(); }
+                for (let gy = 0; gy < H; gy += 40) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke(); }
+                ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.moveTo(0, H / 2); ctx.lineTo(W, H / 2); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(40, 0); ctx.lineTo(40, H); ctx.stroke();
+                ctx.fillStyle = 'rgba(255,255,255,0.3)'; ctx.font = '12px Inter';
+                ctx.fillText('x', W - 20, H / 2 - 8); ctx.fillText('y', 45, 15);
+                const scale = H * 0.3;
+                const xRange = 4 * Math.PI;
+                const resultant = new Float64Array(Math.ceil(W));
+                waves.forEach(w => {
+                    if (!w.visible) return;
+                    ctx.beginPath();
+                    if (w.style === 'dashed') ctx.setLineDash([8, 5]);
+                    else if (w.style === 'dotted') ctx.setLineDash([2, 4]);
+                    else ctx.setLineDash([]);
+                    for (let px = 0; px < W; px++) {
+                        const x = (px / W) * xRange - xRange / 2;
+                        const val = parseWaveFormula(w.formula, x, waveTime, w.speed);
+                        const sy = H / 2 - val * scale;
+                        if (px === 0) ctx.moveTo(px, sy); else ctx.lineTo(px, sy);
+                        resultant[px] = (resultant[px] || 0) + val;
+                    }
+                    ctx.strokeStyle = w.color; ctx.lineWidth = w.width; ctx.stroke();
+                    ctx.setLineDash([]);
+                });
+                if (showResultant && waves.filter(w => w.visible).length > 1) {
+                    ctx.beginPath();
+                    for (let px = 0; px < W; px++) {
+                        const sy = H / 2 - resultant[px] * scale;
+                        if (px === 0) ctx.moveTo(px, sy); else ctx.lineTo(px, sy);
+                    }
+                    ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 3;
+                    ctx.shadowColor = 'rgba(255,255,255,0.3)'; ctx.shadowBlur = 10;
+                    ctx.stroke(); ctx.shadowBlur = 0;
+                    ctx.fillStyle = 'white'; ctx.font = 'bold 12px Inter';
+                    ctx.fillText('Resultante', W - 100, 30);
+                }
+                if (wavePlaying) waveTime += 0.03;
+                waveAnimId = requestAnimationFrame(drawWaves);
+            }
+            drawWaves();
+        }
+        function toggleWavePlay() {
+            wavePlaying = true;
+            document.getElementById('wavePlayBtn').classList.add('active');
+            document.getElementById('wavePauseBtn').classList.remove('active');
+        }
+        function toggleWavePause() {
+            wavePlaying = false;
+            document.getElementById('wavePauseBtn').classList.add('active');
+            document.getElementById('wavePlayBtn').classList.remove('active');
+        }
+        function resetWaves() { waveTime = 0; }
+        function toggleResultant() {
+            showResultant = !showResultant;
+            document.getElementById('showResultantBtn').classList.toggle('active', showResultant);
+        }
+        document.addEventListener('DOMContentLoaded', () => { if (currentPage === 11) initMASChart(); });
+    </script>
+</body>
+
+</html>
